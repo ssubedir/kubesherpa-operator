@@ -1,0 +1,5 @@
+## Append samples of your project ##
+resources:
+- access_v1alpha1_kubesherpa.yaml
+- access_v1alpha1_expedition.yaml
+# +kubebuilder:scaffold:manifestskustomizesamples

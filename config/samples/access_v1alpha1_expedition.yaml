@@ -1,0 +1,13 @@
+apiVersion: access.kubesherpa.io/v1alpha1
+kind: Expedition
+metadata:
+  labels:
+    app.kubernetes.io/name: kubesherpa
+    app.kubernetes.io/managed-by: kustomize
+  name: expedition-sample
+  namespace: default
+spec:
+  kubesherpaRef: "kubesherpa-sample"
+  image: postgres:alpine
+  command: ["sh", "-c", "psql -c 'SELECT current_user;' && sleep 3600"]
+  ttl: "30s"

@@ -1,0 +1,25 @@
+apiVersion: access.kubesherpa.io/v1alpha1
+kind: KubeSherpa
+metadata:
+  labels:
+    app.kubernetes.io/name: kubesherpa
+    app.kubernetes.io/managed-by: kustomize
+  name: kubesherpa-mysql-sample
+spec:
+  dbType: "mysql"
+  dbHost: "mysql-service"
+  dbPort: 3306
+  dbName: "mydb"
+  adminSecretRef: "mysql-admin-creds"
+  maxDuration: "2h"
+  allowedNamespaces:
+    - "default"
+    - "debug"
+
+  # TLS configuration (optional)
+  # Note: MySQL TLS has limited custom certificate support
+  # tlsMode: "true"      # Use system CA verification (recommended)
+  # tlsMode: "skip-verify" # Skip verification for testing
+  # tlsMode: "false"     # Disable TLS
+  # caCertSecretRef: "db-ca-cert"    # Sets MYSQL_SSL_CA env var (limited support)
+  # clientCertSecretRef: "db-client-cert" # Sets MYSQL_SSL_CERT and MYSQL_SSL_KEY env vars (limited support)

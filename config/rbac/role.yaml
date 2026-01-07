@@ -1,0 +1,48 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - secrets
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - access.kubesherpa.io
+  resources:
+  - expeditions
+  - kubesherpas
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - access.kubesherpa.io
+  resources:
+  - expeditions/finalizers
+  - kubesherpas/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - access.kubesherpa.io
+  resources:
+  - expeditions/status
+  - kubesherpas/status
+  verbs:
+  - get
+  - patch
+  - update

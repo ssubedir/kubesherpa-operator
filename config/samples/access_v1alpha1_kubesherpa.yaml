@@ -1,0 +1,22 @@
+apiVersion: access.kubesherpa.io/v1alpha1
+kind: KubeSherpa
+metadata:
+  labels:
+    app.kubernetes.io/name: kubesherpa
+    app.kubernetes.io/managed-by: kustomize
+  name: kubesherpa-sample
+spec:
+  dbType: "postgres"
+  dbHost: "postgres-service"
+  dbPort: 5432
+  dbName: "postgres"
+  adminSecretRef: "pg-admin-creds"
+  maxDuration: "2h"
+  allowedNamespaces:
+    - "default"
+    - "debug"
+
+  # TLS configuration (optional)
+  # tlsMode: "verify-full"
+  # caCertSecretRef: "db-ca-cert"
+  # clientCertSecretRef: "db-client-cert"

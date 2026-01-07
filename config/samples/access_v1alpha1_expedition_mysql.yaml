@@ -1,0 +1,14 @@
+apiVersion: access.kubesherpa.io/v1alpha1
+kind: Expedition
+metadata:
+  labels:
+    app.kubernetes.io/name: kubesherpa
+    app.kubernetes.io/managed-by: kustomize
+  name: expedition-mysql-sample
+  namespace: default
+spec:
+  kubesherpaRef: "kubesherpa-mysql-sample"
+  image: mysql:8
+  # MySQL client reads connection from environment variables (USER, MYSQL_PWD, MYSQL_TCP_PORT)
+  command: ["sh", "-c", "mysql -h $MYSQL_HOST -u $MYSQL_USER -e 'SELECT USER();' && sleep 3600"]
+  ttl: "30s"
